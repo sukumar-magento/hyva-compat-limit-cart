@@ -1,0 +1,18 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Cart drawer note, visible only while body has "limitcart-ineligible"
+ * (the drawer checkout button is hidden at the same time).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<?php $noteClass = 'limitcart-drawer-note hidden items-start gap-2 p-3 text-sm '
+    . 'border-l-4 border-red-600 bg-red-50 text-red-900 rounded-md'; ?>
+<p class="<?= $escaper->escapeHtmlAttr($noteClass) ?>" role="status">
+    <?= $escaper->escapeHtml(
+        __('Your cart does not meet the quantity limits. Open the cart to see what to change before checkout.')
+    ) ?>
+</p>

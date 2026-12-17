@@ -1,0 +1,12 @@
+@source "../templates";
+
+/* Hide every checkout entry point while the cart breaks a quantity limit */
+.limitcart-ineligible #checkout-link-button,
+.limitcart-ineligible #cart-drawer a.btn-primary[href$="/checkout/"],
+.limitcart-ineligible [data-role="proceed-to-checkout"] {
+    display: none !important;
+}
+
+.limitcart-ineligible .limitcart-drawer-note {
+    display: flex;
+}

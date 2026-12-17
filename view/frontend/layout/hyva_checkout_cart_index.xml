@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- Hyvä renders its own cart checkout button; gate it on the cart quantity limits -->
+        <referenceBlock name="checkout.cart.methods.onepage.bottom.php-cart">
+            <block class="Mage2Expert\LimitCart\Block\Cart\ValidationMessage"
+                   name="mage2expert.limitcart.hyva.button.eligibility"
+                   as="limitcart_eligibility"/>
+            <action method="setTemplate">
+                <argument name="template" xsi:type="string">Mage2Expert_LimitCart::cart/checkout-button.phtml</argument>
+            </action>
+        </referenceBlock>
+    </body>
+</page>

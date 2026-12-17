@@ -1,0 +1,28 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä replacement for the RequireJS limitcart component: toggles the
+ * body class "limitcart-ineligible" from the cart customer-data section,
+ * so checkout buttons are hidden in real time.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp
+ */
+?>
+<script>
+    (() => {
+        'use strict';
+
+        const updateEligibility = (event) => {
+            const cart = event.detail && event.detail.data && event.detail.data.cart;
+            if (!cart) {
+                return;
+            }
+            document.body.classList.toggle('limitcart-ineligible', cart.limitcart_eligible === false);
+        };
+
+        window.addEventListener('private-content-loaded', updateEligibility);
+    })();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

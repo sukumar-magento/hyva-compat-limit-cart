@@ -1,0 +1,32 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä cart-page checkout button: rendered only when the cart meets
+ * all configured quantity limits.
+ *
+ * @var \Magento\Checkout\Block\Onepage\Link $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+/** @var \Mage2Expert\LimitCart\Block\Cart\ValidationMessage|null $eligibility */
+$eligibility = $block->getChildBlock('limitcart_eligibility');
+
+if ($eligibility && !$eligibility->isEligible()) {
+    return;
+}
+
+if (!$block->isPossibleOnepageCheckout()) {
+    return;
+}
+$checkoutUrl = $escaper->escapeUrl($block->getCheckoutUrl());
+?>
+<?php /* proceedToCheckout() belongs to Hyvä's initCartForm component wrapping the cart page */ ?>
+<a x-on:click.prevent.stop="proceedToCheckout"
+   href="<?= $escaper->escapeHtmlAttr($checkoutUrl) ?>"
+   title="<?= $escaper->escapeHtmlAttr(__('Proceed to Checkout')) ?>"
+   class="btn btn-primary btn-checkout w-full"
+   id="checkout-link-button"
+>
+    <?= $escaper->escapeHtml(__('Proceed to Checkout')) ?>
+</a>

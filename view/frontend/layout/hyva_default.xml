@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="extra_actions">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="mage2expert.limitcart.drawer.note"
+                   template="Mage2Expert_HyvaCompatLimitCart::hyva/drawer-note.phtml"
+                   before="-"/>
+        </referenceContainer>
+    </body>
+</page>
